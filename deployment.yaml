@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: flask-demo
-          image: practice-mlops:latest
+          image: practice-mlops:1.0
           ports:
             - containerPort: 8080
           env:
