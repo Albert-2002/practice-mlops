@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-demo
+  labels:
+    app: flask-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask-demo # "manage Pods with this label"
+  template: # the Pod blueprint
+    metadata:
+      labels:
+        app: flask-demo # must match the selector above
+    spec:
+      containers:
+        - name: flask-demo
+          image: practice-mlops:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GREETING_NAME
+              value: "Kubernetes"
