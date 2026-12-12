@@ -10,7 +10,7 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     """Home route."""
-    return jsonify(message="Hello from a container!")
+    return jsonify(message="Hello from a container or a pod or whatever!")
 
 
 @app.route("/greet")
